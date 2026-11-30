@@ -2,7 +2,7 @@
   "use strict";
 
   // Change this to your deployed Render API URL when hosting online
-  const API_BASE = "http://127.0.0.1:8000";
+  const API_BASE = "https://mindpulse-maeb.onrender.com/";
 
   const GAUGE_ARC_LENGTH = 314.16; // pi * r (r = 100)
   const ARC_CX = 130;
