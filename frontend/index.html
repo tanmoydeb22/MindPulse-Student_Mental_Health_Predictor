@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Mental Health Score Predictor" />
+  <title>MindPulse — Student Mental Health Predictor</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Soft Ambient Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="brand" aria-label="MindPulse">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mpBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="48%" stop-color="#065F46" />
+                <stop offset="100%" stop-color="#03261A" />
+              </linearGradient>
+              <radialGradient id="mpSheen" cx="28%" cy="20%" r="65%">
+                <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#064E3B" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="mpBorder" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.78" />
+                <stop offset="50%" stop-color="#34D399" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0.18" />
+              </linearGradient>
+              <linearGradient id="mpBrainFill" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ECFDF5" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#34D399" stop-opacity="0.06" />
+              </linearGradient>
+              <linearGradient id="mpPulseGrad" x1="9" y1="24" x2="39" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A7F3D0" />
+                <stop offset="50%" stop-color="#6EE7B7" />
+                <stop offset="100%" stop-color="#4ADE80" />
+              </linearGradient>
+              <filter id="mpGlow" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="1.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="1.25" y="1.25" width="45.5" height="45.5" rx="13" fill="url(#mpBg)" stroke="url(#mpBorder)" stroke-width="1.5" />
+            <rect x="1.25" y="1.25" width="45.5" height="45.5" rx="13" fill="url(#mpSheen)" />
+            <path d="M24 14 C23.2 10.8 17.2 10.6 15.6 14.2 C11.8 14.6 10.5 19.4 12.6 22.6 C10.2 25.4 11.4 30.8 15.6 31.4 C16.8 35.2 22.8 35.8 24 33 C25.2 35.8 31.2 35.2 32.4 31.4 C36.6 30.8 37.8 25.4 35.4 22.6 C37.5 19.4 36.2 14.6 32.4 14.2 C30.8 10.6 24.8 10.8 24 14 Z" fill="url(#mpBrainFill)" stroke="#ECFDF5" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M24 14 V17.4 M24 30.4 V33" stroke="#ECFDF5" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M16.4 17.6 C18 17.1 19.4 17.9 20 19.1 M31.6 17.6 C30 17.1 28.6 17.9 28 19.1" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round" />
+            <path d="M16.4 28.8 C18 29.3 19.4 28.6 20.1 27.4 M31.6 28.8 C30 29.3 28.6 28.6 27.9 27.4" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round" />
+            <path class="logo-pulse-wave" d="M9.5 24 H16.2 L19.1 18.2 L22.7 29.5 L26.2 20.2 L28.8 24 H38.5" stroke="url(#mpPulseGrad)" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" filter="url(#mpGlow)" />
+            <circle cx="9.5" cy="24" r="1.5" fill="#A7F3D0" />
+            <circle cx="38.5" cy="24" r="1.5" fill="#4ADE80" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Mind<span class="accent-text">Pulse</span></span>
+          <span class="brand-tag">Wellbeing &amp; Screen Balance</span>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <button type="button" id="api-status-btn" class="api-pill status-checking" title="Configure API URL">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API…</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" title="Switch Light / Dark Mode" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Clean Hero Header -->
+    <section class="hero">
+      <span class="hero-kicker">Student Wellbeing Predictor</span>
+      <h1>Predict Student <span class="gradient-text">Mental Health Score</span></h1>
+      <p class="hero-subtitle">Enter student profile, social media habits, and daily lifestyle details to predict the mental health score.</p>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <div class="workspace-grid">
+      <!-- LEFT COLUMN: Clean Input Form -->
+      <form id="predict-form" class="form-column" novalidate>
+
+        <!-- Section 1: Student Profile -->
+        <section class="glass-card form-section">
+          <div class="section-header">
+            <div class="section-icon icon-teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h2>Student Profile</h2>
+            <span class="step-badge">01</span>
+          </div>
+
+          <div class="fields-grid two-col">
+            <!-- Age -->
+            <div class="field-group" data-field="age">
+              <label for="age">Age</label>
+              <div class="input-box">
+                <input type="number" id="age" name="age" min="10" max="100" step="1" placeholder="e.g. 21" required />
+                <span class="input-unit-pill">yrs</span>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Gender (Custom Dropdown) -->
+            <div class="field-group" data-field="gender">
+              <label id="genderLabel">Gender</label>
+              <div class="custom-select" data-name="gender" data-placeholder="Select gender">
+                <input type="hidden" id="gender" name="gender" value="" required />
+                <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="genderLabel">
+                  <span class="select-value is-placeholder">Select gender</span>
+                  <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <div class="select-menu" role="listbox" aria-labelledby="genderLabel">
+                  <div class="select-options">
+                    <button type="button" class="select-option" role="option" data-value="Male">
+                      <span class="opt-label">Male</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Female">
+                      <span class="opt-label">Female</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Other">
+                      <span class="opt-label">Other</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Country (Searchable Custom Dropdown - Exact 10 from main.py) -->
+            <div class="field-group" data-field="country">
+              <label id="countryLabel">Country</label>
+              <div class="custom-select has-search" data-name="country" data-placeholder="Select country">
+                <input type="hidden" id="country" name="country" value="" required />
+                <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="countryLabel">
+                  <span class="select-value is-placeholder">Select country</span>
+                  <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <div class="select-menu" role="listbox" aria-labelledby="countryLabel">
+                  <div class="select-search-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" class="select-search" placeholder="Search country..." aria-label="Search country" />
+                  </div>
+                  <div class="select-options" id="country-options"></div>
+                </div>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Academic Level (Custom Dropdown) -->
+            <div class="field-group" data-field="Academic_Level">
+              <label id="academicLabel">Academic Level</label>
+              <div class="custom-select" data-name="Academic_Level" data-placeholder="Select academic level">
+                <input type="hidden" id="Academic_Level" name="Academic_Level" value="" required />
+                <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="academicLabel">
+                  <span class="select-value is-placeholder">Select academic level</span>
+                  <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <div class="select-menu" role="listbox" aria-labelledby="academicLabel">
+                  <div class="select-options">
+                    <button type="button" class="select-option" role="option" data-value="High School">
+                      <span class="opt-label">High School</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Undergraduate">
+                      <span class="opt-label">Undergraduate</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Graduate">
+                      <span class="opt-label">Graduate</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Social Media Habits -->
+        <section class="glass-card form-section">
+          <div class="section-header">
+            <div class="section-icon icon-indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                <path d="M12 18h.01" />
+              </svg>
+            </div>
+            <h2>Social Media Habits</h2>
+            <span class="step-badge">02</span>
+          </div>
+
+          <!-- Most Used Platform (Individual Selectable Chips) -->
+          <div class="field-group" data-field="Most_Used_Platform">
+            <div class="field-label-inline">
+              <label id="platformLabel">Most Used Platform</label>
+              <span class="platform-status-hint" id="selected-platform-label">Select one</span>
+            </div>
+            <div class="platform-grid" id="platform-grid" role="radiogroup" aria-labelledby="platformLabel">
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="Instagram">Instagram</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="TikTok">TikTok</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="Facebook">Facebook</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="YouTube">YouTube</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="LinkedIn">LinkedIn</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="Snapchat">Snapchat</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="Twitter">Twitter</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="WhatsApp">WhatsApp</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="LINE">LINE</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="KakaoTalk">KakaoTalk</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="VKontakte">VKontakte</button>
+              <button type="button" class="platform-chip" role="radio" aria-checked="false" data-value="WeChat">WeChat</button>
+            </div>
+            <input type="hidden" id="Most_Used_Platform" name="Most_Used_Platform" value="" required />
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="fields-grid three-col mt-16">
+            <!-- Purpose of Use (Custom Dropdown) -->
+            <div class="field-group" data-field="Purpose_Of_Use">
+              <label id="purposeLabel">Purpose of Use</label>
+              <div class="custom-select" data-name="Purpose_Of_Use" data-placeholder="Select purpose">
+                <input type="hidden" id="Purpose_Of_Use" name="Purpose_Of_Use" value="" required />
+                <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="purposeLabel">
+                  <span class="select-value is-placeholder">Select purpose</span>
+                  <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                <div class="select-menu" role="listbox" aria-labelledby="purposeLabel">
+                  <div class="select-options">
+                    <button type="button" class="select-option" role="option" data-value="Entertainment">
+                      <span class="opt-label">Entertainment</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Education">
+                      <span class="opt-label">Education</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Networking">
+                      <span class="opt-label">Networking</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="News">
+                      <span class="opt-label">News</span>
+                      <svg class="opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Avg Daily Usage Hours -->
+            <div class="field-group" data-field="Avg_Daily_Usage_Hours">
+              <label for="Avg_Daily_Usage_Hours">Avg Daily Usage Hours</label>
+              <div class="input-box">
+                <input type="number" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.1" placeholder="e.g. 4.5" required />
+                <span class="input-unit-pill">hrs / day</span>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Daily Phone Unlocks -->
+            <div class="field-group" data-field="Daily_Unlocks">
+              <label for="Daily_Unlocks">Daily Phone Unlocks</label>
+              <div class="input-box">
+                <input type="number" id="Daily_Unlocks" name="Daily_Unlocks" min="0" step="1" placeholder="e.g. 150" required />
+                <span class="input-unit-pill">times</span>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Daily Routine & Stress -->
+        <section class="glass-card form-section">
+          <div class="section-header">
+            <div class="section-icon icon-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </div>
+            <h2>Daily Routine &amp; Stress</h2>
+            <span class="step-badge">03</span>
+          </div>
+
+          <div class="fields-grid three-col">
+            <!-- Study Time -->
+            <div class="field-group" data-field="Study_Hours">
+              <label for="Study_Hours">Study Time</label>
+              <div class="input-box">
+                <input type="number" id="Study_Hours" name="Study_Hours" min="0" max="24" step="1" placeholder="e.g. 4" required />
+                <span class="input-unit-pill">hrs / day</span>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Nightly Sleep -->
+            <div class="field-group" data-field="Sleep_Hours_Per_Night">
+              <label for="Sleep_Hours_Per_Night">Nightly Sleep</label>
+              <div class="input-box">
+                <input type="number" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.1" placeholder="e.g. 7.0" required />
+                <span class="input-unit-pill">hrs / night</span>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Physical Activity -->
+            <div class="field-group" data-field="Physical_Activity_Hours">
+              <label for="Physical_Activity_Hours">Physical Activity</label>
+              <div class="input-box">
+                <input type="number" id="Physical_Activity_Hours" name="Physical_Activity_Hours" min="0" max="24" step="0.1" placeholder="e.g. 1.5" required />
+                <span class="input-unit-pill">hrs / day</span>
+              </div>
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <!-- Current Stress Level (Full-Width 4-Segment Bar) -->
+          <div class="field-group mt-16" data-field="Stress_Level">
+            <div class="field-label-inline">
+              <label id="stressCatLabel">Current Stress Level</label>
+              <span class="platform-status-hint" id="selected-stress-label">Select one</span>
+            </div>
+            <div class="stress-segment-bar" id="stress-segment-bar" role="radiogroup" aria-labelledby="stressCatLabel">
+              <button type="button" class="stress-seg-btn seg-low" role="radio" aria-checked="false" data-value="Low">Low</button>
+              <button type="button" class="stress-seg-btn seg-medium" role="radio" aria-checked="false" data-value="Medium">Medium</button>
+              <button type="button" class="stress-seg-btn seg-high" role="radio" aria-checked="false" data-value="High">High</button>
+              <button type="button" class="stress-seg-btn seg-veryhigh" role="radio" aria-checked="false" data-value="Very High">Very High</button>
+            </div>
+            <input type="hidden" id="Stress_Level" name="Stress_Level" value="" required />
+            <span class="field-error" aria-live="polite"></span>
+          </div>
+
+          <!-- Action Row: Clear + Predict -->
+          <div class="form-action-row">
+            <button type="button" id="form-clear-btn" class="btn-clear-form">Clear</button>
+            <button type="submit" id="submit-btn" class="btn-predict">
+              <span class="btn-bg-shine" aria-hidden="true"></span>
+              <span class="btn-content">
+                <span id="submit-btn-text">Predict Mental Health Score</span>
+                <svg class="btn-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m13 6 6 6-6 6" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </section>
+      </form>
+
+      <!-- RIGHT COLUMN: Signature Animated 4-State Side Result Panel -->
+      <aside class="result-column" id="result-section" aria-live="polite">
+        <section class="result-stage" id="result-stage">
+          <div class="stage-aura" aria-hidden="true"></div>
+          <div class="stage-top-bar">
+            <span class="stage-eyebrow">Live Signal</span>
+            <span class="stage-scale-tag">0 – 10 Scale</span>
+          </div>
+
+          <!-- STATE 1: IDLE -->
+          <div class="stage-state" id="state-idle">
+            <div class="idle-gauge-wrap" aria-hidden="true">
+              <svg class="dial-svg" viewBox="0 0 260 158">
+                <!-- Delicate Radial Tick Marks -->
+                <g class="dial-ticks">
+                  <line x1="6" y1="140" x2="15" y2="140" />
+                  <line x1="42" y1="52" x2="48" y2="58" />
+                  <line x1="130" y1="15" x2="130" y2="24" />
+                  <line x1="218" y1="52" x2="212" y2="58" />
+                  <line x1="254" y1="140" x2="245" y2="140" />
+                </g>
+                <path class="dial-track" d="M 30 140 A 100 100 0 0 1 230 140" fill="none" stroke-width="15" stroke-linecap="round" />
+                <circle class="idle-center-dot" cx="130" cy="140" r="5" />
+              </svg>
+            </div>
+            <h2 class="stage-serif-title">Your score will appear here</h2>
+            <p class="stage-copy">
+              Fill in the student habits on the left and submit to generate a predicted mental health score from 0 to 10.
+            </p>
+          </div>
+
+          <!-- STATE 2: LOADING -->
+          <div class="stage-state hidden" id="state-loading">
+            <div class="loader-orbit" aria-hidden="true">
+              <span class="orbit-ring orbit-ring-outer"></span>
+              <span class="orbit-ring orbit-ring-inner"></span>
+              <span class="orbit-spinner"></span>
+              <span class="orbit-core"></span>
+            </div>
+            <h2 class="stage-serif-title">Reading the signal…</h2>
+            <p class="stage-copy">
+              Running your daily habits and routine through the prediction model.
+            </p>
+          </div>
+
+          <!-- STATE 3: RESULT -->
+          <div class="stage-state hidden" id="state-result">
+            <div class="result-gauge-wrap">
+              <svg class="dial-svg" viewBox="0 0 260 158" aria-hidden="true">
+                <defs>
+                  <linearGradient id="spectrumGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f43f5e" />
+                    <stop offset="38%" stop-color="#f59e0b" />
+                    <stop offset="72%" stop-color="#2dd4bf" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                  <filter id="arcGlow" x="-25%" y="-25%" width="150%" height="150%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+                <!-- Radial Tick Marks -->
+                <g class="dial-ticks dial-ticks-active">
+                  <line x1="6" y1="140" x2="15" y2="140" />
+                  <line x1="42" y1="52" x2="48" y2="58" />
+                  <line x1="130" y1="15" x2="130" y2="24" />
+                  <line x1="218" y1="52" x2="212" y2="58" />
+                  <line x1="254" y1="140" x2="245" y2="140" />
+                </g>
+                <!-- Track -->
+                <path class="dial-track" d="M 30 140 A 100 100 0 0 1 230 140" fill="none" stroke-width="15" stroke-linecap="round" />
+                <!-- Spectrum Progress Arc -->
+                <path id="gauge-fill" class="dial-fill" d="M 30 140 A 100 100 0 0 1 230 140" fill="none" stroke="url(#spectrumGrad)" stroke-width="15" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" filter="url(#arcGlow)" />
+                <!-- Gliding Glowing Marker Dot on Arc -->
+                <circle id="gauge-knob" class="dial-knob" cx="30" cy="140" r="7" />
+                <!-- Center Anchor Dot -->
+                <circle class="result-center-dot" cx="130" cy="140" r="4.5" />
+              </svg>
+            </div>
+
+            <div class="score-display-row">
+              <span class="score-big" id="score-number">0.00</span>
+              <span class="score-denom">/ 10</span>
+            </div>
+
+            <h2 class="stage-serif-title score-band-title" id="score-band">Signal: balanced</h2>
+            <p class="stage-copy" id="score-context">
+              Your habits point to a balanced everyday wellbeing baseline.
+            </p>
+
+            <button type="button" id="run-again-btn" class="stage-action-btn">
+              Run another read
+            </button>
+          </div>
+
+          <!-- STATE 4: ERROR -->
+          <div class="stage-state hidden" id="state-error" role="alert">
+            <div class="error-emblem" aria-hidden="true">
+              <span>!</span>
+            </div>
+            <h2 class="stage-serif-title" id="error-label">Unable to reach model</h2>
+            <p class="stage-copy error-copy" id="error-copy">
+              Make sure FastAPI is running and CORS is enabled on your server.
+            </p>
+            <div class="error-btn-group">
+              <button type="button" id="error-retry-btn" class="stage-action-btn">Try again</button>
+              <button type="button" id="error-config-btn" class="stage-ghost-btn">API Settings</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Recent Predictions -->
+        <section class="glass-card history-card hidden" id="history-card">
+          <div class="card-mini-header">
+            <h3>Recent Reads</h3>
+            <button type="button" class="btn-text-subtle" id="clear-history-btn">Clear</button>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- API Settings Modal -->
+  <div class="modal-backdrop hidden" id="api-modal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
+    <div class="modal-panel glass-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="apiModalTitle">FastAPI Endpoint Settings</h3>
+          <p>Change your backend URL or inspect the request payload.</p>
+        </div>
+        <button type="button" class="modal-close" id="close-api-modal-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="api-base-url-input">Backend URL</label>
+          <div class="url-input-row">
+            <input type="url" id="api-base-url-input" class="text-input" value="http://127.0.0.1:8000" placeholder="http://127.0.0.1:8000" />
+            <button type="button" id="save-api-btn" class="btn-sm btn-primary-solid">Save &amp; Test</button>
+          </div>
+        </div>
+
+        <div class="inspector-block mt-16">
+          <div class="inspector-head">
+            <span>Request Payload (<code>POST /predict</code>)</span>
+            <button type="button" class="btn-text-subtle" id="copy-payload-btn">Copy JSON</button>
+          </div>
+          <pre class="code-box" id="payload-preview"></pre>
+        </div>
+
+        <div class="inspector-block mt-16">
+          <div class="inspector-head">
+            <span>Latest Response</span>
+          </div>
+          <pre class="code-box" id="response-preview">No request sent yet.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

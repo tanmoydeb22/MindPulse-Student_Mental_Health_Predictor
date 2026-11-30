@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="mpBg" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="48%" stop-color="#065F46" />
+      <stop offset="100%" stop-color="#03261A" />
+    </linearGradient>
+    <radialGradient id="mpSheen" cx="28%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#064E3B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="mpBorder" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.78" />
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.18" />
+    </linearGradient>
+    <linearGradient id="mpBrainFill" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.06" />
+    </linearGradient>
+    <linearGradient id="mpPulseGrad" x1="9" y1="24" x2="39" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A7F3D0" />
+      <stop offset="50%" stop-color="#6EE7B7" />
+      <stop offset="100%" stop-color="#4ADE80" />
+    </linearGradient>
+    <filter id="mpGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Bottle Green Squircle Emblem -->
+  <rect x="1.25" y="1.25" width="45.5" height="45.5" rx="13" fill="url(#mpBg)" stroke="url(#mpBorder)" stroke-width="1.5" />
+  <rect x="1.25" y="1.25" width="45.5" height="45.5" rx="13" fill="url(#mpSheen)" />
+
+  <!-- Mind (Symmetrical Dual-Hemisphere Brain Silhouette) -->
+  <path
+    d="M24 14 C23.2 10.8 17.2 10.6 15.6 14.2 C11.8 14.6 10.5 19.4 12.6 22.6 C10.2 25.4 11.4 30.8 15.6 31.4 C16.8 35.2 22.8 35.8 24 33 C25.2 35.8 31.2 35.2 32.4 31.4 C36.6 30.8 37.8 25.4 35.4 22.6 C37.5 19.4 36.2 14.6 32.4 14.2 C30.8 10.6 24.8 10.8 24 14 Z"
+    fill="url(#mpBrainFill)"
+    stroke="#ECFDF5"
+    stroke-opacity="0.9"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Center Fissure & Subtle Cortical Curves -->
+  <path d="M24 14 V17.4 M24 30.4 V33" stroke="#ECFDF5" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round" />
+  <path d="M16.4 17.6 C18 17.1 19.4 17.9 20 19.1 M31.6 17.6 C30 17.1 28.6 17.9 28 19.1" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round" />
+  <path d="M16.4 28.8 C18 29.3 19.4 28.6 20.1 27.4 M31.6 28.8 C30 29.3 28.6 28.6 27.9 27.4" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.25" stroke-linecap="round" />
+
+  <!-- Glowing Neural Pulse Wave Across the Mind -->
+  <path
+    d="M9.5 24 H16.2 L19.1 18.2 L22.7 29.5 L26.2 20.2 L28.8 24 H38.5"
+    stroke="url(#mpPulseGrad)"
+    stroke-width="2.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    filter="url(#mpGlow)"
+  />
+  <circle cx="9.5" cy="24" r="1.5" fill="#A7F3D0" />
+  <circle cx="38.5" cy="24" r="1.5" fill="#4ADE80" />
+</svg>
