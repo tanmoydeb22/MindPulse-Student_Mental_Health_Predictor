@@ -1,7 +1,9 @@
 (() => {
   "use strict";
 
-  const DEFAULT_API_BASE = "http://127.0.0.1:2200";
+  // Change this to your deployed Render API URL when hosting online
+  const API_BASE = "http://127.0.0.1:8000";
+
   const GAUGE_ARC_LENGTH = 314.16; // pi * r (r = 100)
   const ARC_CX = 130;
   const ARC_CY = 140;
@@ -9,7 +11,6 @@
 
   const STORAGE_KEYS = {
     theme: "mindpulse_theme_v2",
-    apiUrl: "mindpulse_api_url",
     history: "mindpulse_history_v3",
   };
 
@@ -35,7 +36,6 @@
   const themeToggleBtn = document.getElementById("theme-toggle-btn");
   const runAgainBtn = document.getElementById("run-again-btn");
   const errorRetryBtn = document.getElementById("error-retry-btn");
-  const errorConfigBtn = document.getElementById("error-config-btn");
 
   // Result Stage States (Idle / Loading / Result / Error)
   const resultSection = document.getElementById("result-section");
@@ -72,23 +72,13 @@
   const stressSegmentBar = document.getElementById("stress-segment-bar");
   const selectedStressLabel = document.getElementById("selected-stress-label");
 
-  // API Status, Modal & History Elements
-  const apiStatusBtn = document.getElementById("api-status-btn");
-  const apiStatusText = document.getElementById("api-status-text");
-  const apiModal = document.getElementById("api-modal");
-  const closeApiModalBtn = document.getElementById("close-api-modal-btn");
-  const apiBaseUrlInput = document.getElementById("api-base-url-input");
-  const saveApiBtn = document.getElementById("save-api-btn");
-  const payloadPreview = document.getElementById("payload-preview");
-  const responsePreview = document.getElementById("response-preview");
-  const copyPayloadBtn = document.getElementById("copy-payload-btn");
+  // History & Toast Elements
   const historyCard = document.getElementById("history-card");
   const historyList = document.getElementById("history-list");
   const clearHistoryBtn = document.getElementById("clear-history-btn");
   const toastContainer = document.getElementById("toast-container");
 
   // Runtime State
-  let API_BASE = normalizeUrl(localStorage.getItem(STORAGE_KEYS.apiUrl) || DEFAULT_API_BASE);
   let animFrameId = null;
   let historyItems = loadHistory();
   const dropdownMap = new Map();
@@ -96,10 +86,6 @@
   /* --------------------------------------------------------------------------
      Utilities
      -------------------------------------------------------------------------- */
-  function normalizeUrl(url) {
-    return (url || DEFAULT_API_BASE).trim().replace(/\/+$/, "");
-  }
-
   function clamp(val, min, max) {
     return Math.min(max, Math.max(min, val));
   }
@@ -134,7 +120,6 @@
       const active = panel === target;
       panel.classList.toggle("hidden", !active);
       if (active) {
-        // Restart CSS entrance animation cleanly
         panel.style.animation = "none";
         void panel.offsetWidth;
         panel.style.animation = "";
@@ -176,10 +161,8 @@
     const clamped = clamp(value, 0, 10);
     const ratio = clamped / 10;
 
-    // Arc stroke progress
     gaugeFill.style.strokeDashoffset = String(GAUGE_ARC_LENGTH * (1 - ratio));
 
-    // Exact point on top semicircle (pi -> 0)
     const theta = Math.PI * (1 - ratio);
     const x = ARC_CX + ARC_R * Math.cos(theta);
     const y = ARC_CY - ARC_R * Math.sin(theta);
@@ -197,7 +180,6 @@
 
     showStageState(stateResult, info.tone);
 
-    // Choreographed count-up + arc sweep + gliding orb
     if (animFrameId) cancelAnimationFrame(animFrameId);
     setGaugeVisual(0);
     scoreNumberEl.textContent = "0.00";
@@ -232,7 +214,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Country Dropdown & Platform Chips
+     Country Dropdown, Platform Chips & Stress Selector
      -------------------------------------------------------------------------- */
   function populateCountries() {
     const container = document.getElementById("country-options");
@@ -261,7 +243,6 @@
       selectedPlatformLabel.textContent = "Select one";
       selectedPlatformLabel.classList.remove("has-value");
     }
-    refreshPayloadPreview();
   }
 
   function setStressValue(val) {
@@ -280,7 +261,6 @@
       selectedStressLabel.textContent = "Select one";
       selectedStressLabel.classList.remove("has-value");
     }
-    refreshPayloadPreview();
   }
 
   function closeAllDropdowns(except = null) {
@@ -359,7 +339,6 @@
         valueSpan.textContent = placeholder;
         valueSpan.classList.add("is-placeholder");
       }
-      refreshPayloadPreview();
     }
 
     trigger.addEventListener("click", (e) => {
@@ -473,7 +452,7 @@
       { el: usageInput, name: "Avg_Daily_Usage_Hours", min: 0, max: 24, isInt: false, label: "Avg daily usage" },
       { el: unlocksInput, name: "Daily_Unlocks", min: 0, max: 10000, isInt: true, label: "Daily unlocks" },
       { el: sleepInput, name: "Sleep_Hours_Per_Night", min: 0, max: 24, isInt: false, label: "Sleep hours" },
-      { el: studyInput, name: "Study_Hours", min: 0, max: 24, isInt: true, label: "Study hours" },
+      { el: studyInput, name: "Study_Hours", min: 0, max: 24, isInt: false, label: "Study hours" },
       { el: activityInput, name: "Physical_Activity_Hours", min: 0, max: 24, isInt: false, label: "Physical activity" },
     ];
 
@@ -526,55 +505,27 @@
 
   function buildPayload() {
     return {
-      age: ageInput.value !== "" ? parseInt(ageInput.value, 10) : null,
-      gender: genderInput.value || null,
-      country: countryInput.value || null,
-      Academic_Level: academicInput.value || null,
-      Most_Used_Platform: platformInput.value || null,
-      Purpose_Of_Use: purposeInput.value || null,
-      Avg_Daily_Usage_Hours: usageInput.value !== "" ? parseFloat(usageInput.value) : null,
-      Daily_Unlocks: unlocksInput.value !== "" ? parseInt(unlocksInput.value, 10) : null,
-      Study_Hours: studyInput.value !== "" ? parseInt(studyInput.value, 10) : null,
-      Physical_Activity_Hours: activityInput.value !== "" ? parseFloat(activityInput.value) : null,
-      Sleep_Hours_Per_Night: sleepInput.value !== "" ? parseFloat(sleepInput.value) : null,
-      Stress_Level: stressCatInput.value || null,
+      age: parseInt(ageInput.value, 10),
+      gender: genderInput.value,
+      country: countryInput.value,
+      Academic_Level: academicInput.value,
+      Most_Used_Platform: platformInput.value,
+      Purpose_Of_Use: purposeInput.value,
+      Avg_Daily_Usage_Hours: parseFloat(usageInput.value),
+      Daily_Unlocks: parseInt(unlocksInput.value, 10),
+      Study_Hours: parseFloat(studyInput.value),
+      Physical_Activity_Hours: parseFloat(activityInput.value),
+      Sleep_Hours_Per_Night: parseFloat(sleepInput.value),
+      Stress_Level: stressCatInput.value,
     };
   }
 
-  function refreshPayloadPreview() {
-    payloadPreview.textContent = JSON.stringify(buildPayload(), null, 2);
-  }
-
   /* --------------------------------------------------------------------------
-     API Communication (GET / & POST /predict)
+     API Communication (Silent Render Warm-up + POST /predict)
      -------------------------------------------------------------------------- */
-  async function checkApiHealth(silent = true) {
-    apiStatusBtn.className = "api-pill status-checking";
-    apiStatusText.textContent = "Checking API…";
-
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 3500);
-
-    try {
-      const res = await fetch(`${API_BASE}/`, { method: "GET", signal: ctrl.signal });
-      clearTimeout(timer);
-
-      if (res.ok) {
-        apiStatusBtn.className = "api-pill status-online";
-        apiStatusText.textContent = "API Online";
-        if (!silent) showToast("Connected to FastAPI backend");
-        return true;
-      }
-      apiStatusBtn.className = "api-pill status-offline";
-      apiStatusText.textContent = `HTTP ${res.status}`;
-      return false;
-    } catch {
-      clearTimeout(timer);
-      apiStatusBtn.className = "api-pill status-offline";
-      apiStatusText.textContent = "API Offline";
-      if (!silent) showToast("Could not connect to FastAPI server");
-      return false;
-    }
+  function warmUpBackend() {
+    // Quietly wakes sleeping free-tier backends (e.g. Render) while user fills the form
+    fetch(`${API_BASE}/`, { method: "GET" }).catch(() => {});
   }
 
   async function runPrediction() {
@@ -584,7 +535,6 @@
     }
 
     const payload = buildPayload();
-    refreshPayloadPreview();
 
     submitBtn.disabled = true;
     submitBtnText.textContent = "Reading signal…";
@@ -615,9 +565,6 @@
         parsed = rawText;
       }
 
-      responsePreview.textContent =
-        typeof parsed === "object" ? JSON.stringify(parsed, null, 2) : String(parsed || `HTTP ${res.status}`);
-
       if (!res.ok) {
         let detail = `Server returned HTTP ${res.status}.`;
         if (parsed && Array.isArray(parsed.detail)) {
@@ -625,24 +572,17 @@
         } else if (parsed && typeof parsed.detail === "string") {
           detail = parsed.detail;
         }
-        apiStatusBtn.className = "api-pill status-offline";
-        apiStatusText.textContent = `Error ${res.status}`;
-        renderError(`Backend error (${res.status})`, detail);
+        renderError("Prediction failed", detail);
       } else if (parsed && typeof parsed.prediction === "number") {
-        apiStatusBtn.className = "api-pill status-online";
-        apiStatusText.textContent = "API Online";
         renderResult(parsed.prediction, payload);
       } else {
-        renderError("Unexpected response", `Expected { "prediction": number } from ${endpoint}.`);
+        renderError("Unexpected response", "Received an invalid response from the prediction service.");
       }
-    } catch (err) {
+    } catch {
       await minWait;
-      responsePreview.textContent = `Network / CORS Error: ${err.message}`;
-      apiStatusBtn.className = "api-pill status-offline";
-      apiStatusText.textContent = "API Offline";
       renderError(
         "Couldn't reach the model",
-        `Request to ${endpoint} failed (${err.message}). Make sure FastAPI is running and CORS is enabled.`
+        "The prediction service is currently unreachable or waking up. Please try again in a moment."
       );
     } finally {
       submitBtn.disabled = false;
@@ -715,7 +655,6 @@
     setPlatformValue(p.Most_Used_Platform || "");
     setStressValue(p.Stress_Level || "");
     clearAllErrors();
-    refreshPayloadPreview();
   }
 
   function clearForm() {
@@ -726,11 +665,10 @@
     setStressValue("");
     clearAllErrors();
     showStageState(stateIdle, "idle");
-    refreshPayloadPreview();
   }
 
   /* --------------------------------------------------------------------------
-     Theme & Modal
+     Theme
      -------------------------------------------------------------------------- */
   function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEYS.theme);
@@ -741,18 +679,6 @@
     const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem(STORAGE_KEYS.theme, next);
-  }
-
-  function openModal() {
-    apiBaseUrlInput.value = API_BASE;
-    refreshPayloadPreview();
-    apiModal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    apiModal.classList.add("hidden");
-    document.body.style.overflow = "";
   }
 
   /* --------------------------------------------------------------------------
@@ -776,10 +702,7 @@
     });
 
     [ageInput, usageInput, unlocksInput, sleepInput, studyInput, activityInput].forEach((input) => {
-      input.addEventListener("input", () => {
-        clearFieldError(input.name);
-        refreshPayloadPreview();
-      });
+      input.addEventListener("input", () => clearFieldError(input.name));
     });
 
     form.addEventListener("submit", (e) => {
@@ -800,7 +723,6 @@
     });
 
     errorRetryBtn.addEventListener("click", runPrediction);
-    errorConfigBtn.addEventListener("click", openModal);
     themeToggleBtn.addEventListener("click", toggleTheme);
 
     historyList.addEventListener("click", (e) => {
@@ -820,35 +742,9 @@
       showToast("History cleared");
     });
 
-    apiStatusBtn.addEventListener("click", openModal);
-    closeApiModalBtn.addEventListener("click", closeModal);
-    apiModal.addEventListener("click", (e) => {
-      if (e.target === apiModal) closeModal();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !apiModal.classList.contains("hidden")) closeModal();
-    });
-
-    saveApiBtn.addEventListener("click", async () => {
-      API_BASE = normalizeUrl(apiBaseUrlInput.value);
-      localStorage.setItem(STORAGE_KEYS.apiUrl, API_BASE);
-      await checkApiHealth(false);
-    });
-
-    copyPayloadBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(payloadPreview.textContent);
-        showToast("JSON copied");
-      } catch {
-        showToast("Could not copy automatically");
-      }
-    });
-
     showStageState(stateIdle, "idle");
     renderHistory();
-    refreshPayloadPreview();
-    checkApiHealth(true);
+    warmUpBackend();
   }
 
   init();

@@ -53,7 +53,7 @@ It combines a **tuned Random Forest Regression pipeline** trained on 5,000 stude
   - `Idle` → breathing instrument dial awaiting input.
   - `Loading` → concentric pulsing orbit animation while calling `/predict`.
   - `Result` → choreographed spectrum arc sweep, gliding marker orb, animated score count-up, wellbeing signal band, and local prediction history (`localStorage`).
-  - `Error` → actionable retry state + built-in API endpoint & JSON payload inspector modal.
+  - `Error` → clean retry state with silent background backend warm-up on page load (ideal for Render free-tier cold starts).
 
 ---
 
@@ -83,17 +83,18 @@ Evaluated on an 80/20 train-test split of `Student Social Media And Mental Healt
 
 ```text
 MindPulse-Student_Mental_Health_Predictor/
-├── main.py                                          # FastAPI prediction backend
-├── Mental_Health_Pipeline.pkl                       # Serialized scikit-learn pipeline
-├── ML_Projects.ipynb                                # EDA, preprocessing, training & tuning
-├── Student Social Media And Mental Health Impact.csv# Dataset (5,000 rows, 13 columns)
-├── requirment.txt                                   # Python dependency list
-├── README.md                                        # Project documentation
+├── main.py                                           # FastAPI prediction backend
+├── Mental_Health_Pipeline.pkl                        # Serialized scikit-learn pipeline
+├── ML_Projects.ipynb                                 # EDA, preprocessing, training & tuning
+├── Student Social Media And Mental Health Impact.csv # Dataset (5,000 rows, 13 columns)
+├── requirements.txt                                  # Python dependencies
+├── .gitignore                                        # Ignored cache, venv & editor files
+├── README.md                                         # Project documentation
 └── frontend/
-    ├── index.html                                   # Main responsive UI markup
-    ├── style.css                                    # Bottle Green & Sage Light themes + animations
-    ├── script.js                                    # Form validation, custom dropdowns & API client
-    └── logo.svg                                     # Custom MindPulse SVG emblem & favicon
+    ├── index.html                                    # Main responsive UI markup
+    ├── style.css                                     # Bottle Green & Sage Light themes + animations
+    ├── script.js                                     # Form validation, custom dropdowns & API client
+    └── logo.svg                                      # Custom MindPulse SVG emblem & favicon
 ```
 
 ---
@@ -121,7 +122,7 @@ source venv/bin/activate
 
 ### 3. Install Dependencies
 ```bash
-pip install fastapi uvicorn pydantic joblib pandas scikit-learn
+pip install -r requirements.txt
 ```
 
 ### 4. Run the FastAPI Backend
@@ -130,6 +131,8 @@ uvicorn main:app --reload
 ```
 - API Root: `http://127.0.0.1:8000/`
 - Swagger UI Docs: `http://127.0.0.1:8000/docs`
+
+> **Deploying on Render?** Set the Start Command to `uvicorn main:app --host 0.0.0.0 --port $PORT`, then update `API_BASE` on line 5 of `frontend/script.js` to your Render service URL.
 
 ### 5. Launch the Frontend
 - **Quickest:** Open `frontend/index.html` directly in your browser.
@@ -186,5 +189,5 @@ This application is built for **educational and data science demonstration purpo
 ---
 
 <div align="center">
-  Built by <a href="https://github.com/tanmoydeb22"><strong>tanmoydeb22</strong></a>
+  Built with 💚 by <a href="https://github.com/tanmoydeb22"><strong>Tanmoy Chandra Deb</strong></a>
 </div>

@@ -115,6 +115,8 @@ body {
   background-color: var(--bg-base);
   overflow-x: hidden;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   transition: background-color var(--transition-med), color var(--transition-med);
 }
 
@@ -391,6 +393,7 @@ code {
    Hero & Layout Grid
    ========================================================================== */
 .main-content {
+  flex: 1;
   padding-top: 28px;
   padding-bottom: 52px;
 }
@@ -1656,117 +1659,135 @@ code {
 [data-theme="dark"] .pill-low { color: #fb7185; }
 
 /* ==========================================================================
-   Modal & Toast
+   Site Footer
    ========================================================================== */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  background: rgba(2, 6, 23, 0.58);
-  backdrop-filter: blur(8px);
+.site-footer {
+  margin-top: auto;
+  background: var(--bg-nav);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border-subtle);
+  padding: 20px 0;
+}
+
+.footer-inner {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal-panel {
-  width: 100%;
-  max-width: 580px;
-  max-height: 88vh;
-  overflow-y: auto;
-  background: var(--bg-elevated-strong);
-  padding: 24px;
-}
-
-.modal-header {
-  display: flex;
-  align-items: flex-start;
   justify-content: space-between;
-  gap: 14px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 14px 20px;
 }
 
-.modal-header h3 { font-size: 1.06rem; }
-.modal-header p { font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px; }
-
-.modal-close {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
+.footer-brand {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  cursor: pointer;
+  gap: 10px;
+  min-width: 0;
 }
 
-.modal-close svg { width: 17px; height: 17px; }
-.modal-body { margin-top: 18px; }
-
-.url-input-row {
-  display: flex;
-  gap: 8px;
+.footer-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(16, 185, 129, 0.28));
 }
 
-.text-input {
-  flex: 1;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border-input);
-  background: var(--bg-input);
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  outline: none;
-}
-
-.text-input:focus {
-  border-color: var(--teal-500);
-  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
-}
-
-.btn-sm {
-  height: 40px;
-  padding: 0 16px;
-  border-radius: var(--radius-sm);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn-primary-solid {
-  border: none;
-  background: linear-gradient(135deg, var(--teal-500), var(--indigo-500));
-  color: #ffffff;
-}
-
-.inspector-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 6px;
-}
-
-.code-box {
-  margin: 0;
-  padding: 13px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-code);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.77rem;
-  line-height: 1.5;
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
-  overflow-x: auto;
-  max-height: 220px;
 }
 
+.footer-sep {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.footer-tagline {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.footer-credit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-input);
+  background: var(--bg-elevated);
+  text-decoration: none;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.footer-credit-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+  background: var(--bg-surface-hover);
+  box-shadow: 0 10px 24px -10px rgba(16, 185, 129, 0.42);
+}
+
+.credit-heart {
+  width: 15px;
+  height: 15px;
+  color: #34d399;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.55));
+  transition: transform 220ms var(--ease-out), color 220ms ease;
+}
+
+[data-theme="light"] .credit-heart {
+  color: #059669;
+  filter: drop-shadow(0 0 4px rgba(5, 150, 105, 0.3));
+}
+
+.footer-credit-pill:hover .credit-heart {
+  transform: scale(1.22);
+  color: #4ade80;
+}
+
+[data-theme="light"] .footer-credit-pill:hover .credit-heart {
+  color: #10b981;
+}
+
+.credit-dash {
+  color: var(--text-muted);
+}
+
+.credit-author {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.credit-github {
+  width: 15px;
+  height: 15px;
+  margin-left: 2px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--transition-fast);
+}
+
+.footer-credit-pill:hover .credit-github {
+  color: var(--teal-400);
+}
+
+[data-theme="light"] .footer-credit-pill:hover .credit-github {
+  color: #059669;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
 .toast-container {
   position: fixed;
   bottom: 20px;
@@ -1823,13 +1844,17 @@ code {
   }
 
   .brand-tag,
-  .btn-text-desktop {
+  .btn-text-desktop,
+  .footer-sep,
+  .footer-tagline {
     display: none;
   }
 
-  .api-pill {
-    padding: 0 10px;
-    font-size: 0.74rem;
+  .footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
   }
 
   .main-content {
@@ -1850,10 +1875,6 @@ code {
 
   .platform-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .url-input-row {
-    flex-direction: column;
   }
 
   .toast-container {

@@ -75,11 +75,6 @@
       </a>
 
       <div class="nav-actions">
-        <button type="button" id="api-status-btn" class="api-pill status-checking" title="Configure API URL">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="api-status-text">Checking API…</span>
-        </button>
-
         <button type="button" id="theme-toggle-btn" class="icon-btn" title="Switch Light / Dark Mode" aria-label="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" />
@@ -320,7 +315,7 @@
             <div class="field-group" data-field="Study_Hours">
               <label for="Study_Hours">Study Time</label>
               <div class="input-box">
-                <input type="number" id="Study_Hours" name="Study_Hours" min="0" max="24" step="1" placeholder="e.g. 4" required />
+                <input type="number" id="Study_Hours" name="Study_Hours" min="0" max="24" step="0.1" placeholder="e.g. 3.5" required />
                 <span class="input-unit-pill">hrs / day</span>
               </div>
               <span class="field-error" aria-live="polite"></span>
@@ -485,11 +480,10 @@
             </div>
             <h2 class="stage-serif-title" id="error-label">Unable to reach model</h2>
             <p class="stage-copy error-copy" id="error-copy">
-              Make sure FastAPI is running and CORS is enabled on your server.
+              The prediction service is currently unreachable. Please try again in a moment.
             </p>
             <div class="error-btn-group">
               <button type="button" id="error-retry-btn" class="stage-action-btn">Try again</button>
-              <button type="button" id="error-config-btn" class="stage-ghost-btn">API Settings</button>
             </div>
           </div>
         </section>
@@ -506,45 +500,35 @@
     </div>
   </main>
 
-  <!-- API Settings Modal -->
-  <div class="modal-backdrop hidden" id="api-modal" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
-    <div class="modal-panel glass-card">
-      <div class="modal-header">
-        <div>
-          <h3 id="apiModalTitle">FastAPI Endpoint Settings</h3>
-          <p>Change your backend URL or inspect the request payload.</p>
-        </div>
-        <button type="button" class="modal-close" id="close-api-modal-btn" aria-label="Close modal">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./logo.svg" alt="" class="footer-logo" width="26" height="26" aria-hidden="true" />
+        <span class="footer-brand-name">Mind<span class="accent-text">Pulse</span></span>
+        <span class="footer-sep" aria-hidden="true">•</span>
+        <span class="footer-tagline">Student Mental Health Score Predictor</span>
       </div>
 
-      <div class="modal-body">
-        <div class="field-group">
-          <label for="api-base-url-input">Backend URL</label>
-          <div class="url-input-row">
-            <input type="url" id="api-base-url-input" class="text-input" value="http://127.0.0.1:8000" placeholder="http://127.0.0.1:8000" />
-            <button type="button" id="save-api-btn" class="btn-sm btn-primary-solid">Save &amp; Test</button>
-          </div>
-        </div>
-
-        <div class="inspector-block mt-16">
-          <div class="inspector-head">
-            <span>Request Payload (<code>POST /predict</code>)</span>
-            <button type="button" class="btn-text-subtle" id="copy-payload-btn">Copy JSON</button>
-          </div>
-          <pre class="code-box" id="payload-preview"></pre>
-        </div>
-
-        <div class="inspector-block mt-16">
-          <div class="inspector-head">
-            <span>Latest Response</span>
-          </div>
-          <pre class="code-box" id="response-preview">No request sent yet.</pre>
-        </div>
-      </div>
+      <a
+        href="https://github.com/tanmoydeb22"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-credit-pill"
+        aria-label="Tanmoy Chandra Deb on GitHub"
+      >
+        <span class="credit-prefix">Built with</span>
+        <svg class="credit-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+        <span class="credit-dash">—</span>
+        <span class="credit-author">Tanmoy Chandra Deb</span>
+        <svg class="credit-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+        </svg>
+      </a>
     </div>
-  </div>
+  </footer>
 
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
